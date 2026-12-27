@@ -13,7 +13,6 @@ const LINKS = [
 export default function Navbar() {
   const [active, setActive] = useState('home')
   const [menuOpen, setMenu] = useState(false)
-  const [dark, setDark] = useState(false)
 
   useEffect(() => {
     const onScroll = () => {
@@ -29,14 +28,12 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // ── theme tokens (mirrors Home.jsx CSS variables) ──────────────────────────
-  // Light  → bg #fff,  text #000,  accent #000
-  // Dark   → bg #0a0a0a, text #fff, accent #fff
-  const bg = dark ? '#0a0a0a' : '#ffffff'
-  const border = dark ? '#333' : '#e0e0e0'
-  const text = dark ? '#ffffff' : '#000000'
-  const accent = dark ? '#ffffff' : '#000000'   // active / resume fill
-  const accentText = dark ? '#000000' : '#ffffff'   // text on accent bg
+  // colors come from styles/globals.css so the navbar matches the site
+  const bg = 'var(--bg-primary)'
+  const border = 'var(--border2)'
+  const text = 'var(--text-primary)'
+  const accent = 'var(--accent)'
+  const accentText = 'var(--bg-primary)'
 
   const close = () => setMenu(false)
 
@@ -100,28 +97,10 @@ export default function Navbar() {
             >
               Resume ↗
             </a>
-
-            {/* Theme toggle */}
-            <button
-              onClick={() => setDark(d => !d)}
-              style={{ ...S.themeBtn, background: accent, color: accentText, borderColor: accent }}
-              aria-label="Toggle black/white theme"
-              title={dark ? 'Switch to White' : 'Switch to Black'}
-            >
-              {dark ? '◑' : '◐'}
-            </button>
           </div>
 
           {/* Mobile row */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <button
-              onClick={() => setDark(d => !d)}
-              style={{ ...S.themeBtn, background: accent, color: accentText, borderColor: accent }}
-              className="theme-btn-mobile"
-              aria-label="Toggle theme"
-            >
-              {dark ? '◑' : '◐'}
-            </button>
             <button
               style={{ ...S.ham, flexDirection: 'column' }}
               onClick={() => setMenu(o => !o)}
@@ -172,11 +151,9 @@ export default function Navbar() {
 
       <style>{`
         .ham-btn          { display: none !important; }
-        .theme-btn-mobile { display: none !important; }
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
           .nav-desktop      { display: none !important; }
           .ham-btn          { display: flex !important; }
-          .theme-btn-mobile { display: flex !important; }
         }
       `}</style>
     </>
@@ -187,7 +164,7 @@ const S = {
   nav: {
     position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
     transition: 'background 0.25s ease, border-color 0.25s ease',
-    padding: '0 2rem',
+    padding: '0 clamp(1rem, 4vw, 2rem)',
   },
   inner: {
     maxWidth: 1200, margin: '0 auto',
@@ -215,16 +192,6 @@ const S = {
     padding: '0.32rem 0.65rem',
     textTransform: 'uppercase', letterSpacing: '0.05em',
     transition: 'all 0.15s ease', marginLeft: '0.35rem',
-  },
-  themeBtn: {
-    fontFamily: "'Space Mono',monospace",
-    fontSize: '0.75rem', fontWeight: 700,
-    padding: '0.28rem 0.55rem',
-    border: '1.5px solid',
-    cursor: 'pointer',
-    transition: 'all 0.2s ease',
-    marginLeft: '0.35rem',
-    lineHeight: 1,
   },
   ham: {
     display: 'none', gap: 5,
