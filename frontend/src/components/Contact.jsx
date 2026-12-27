@@ -158,7 +158,7 @@ export default function Contact() {
 const S = {
   grid: {
     display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
     gap: '4rem',
     alignItems: 'start',
   },
@@ -225,3 +225,4 @@ const S = {
     maxWidth: 340,
   },
 }
+
