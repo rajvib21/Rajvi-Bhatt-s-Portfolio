@@ -15,7 +15,7 @@ export default function Home() {
   const ref = useRef(null)
   useEffect(() => {
     const el = ref.current
-    el.style.opacity = '0'u
+    el.style.opacity = '0'
     el.style.transform = 'translateY(24px)'
     requestAnimationFrame(() => {
       el.style.transition = 'opacity .7s ease, transform .7s ease'
