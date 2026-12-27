@@ -66,7 +66,7 @@ export default function Contact() {
               <h3 style={S.subHeading}>Got an idea?<br />Let's build it.</h3>
               <p style={S.subText}>
                 I'm open to full-time roles and internship opportunities in AI/ML and
-                backend development from August 2026. Whether you have a project, a question,
+                backend development. Whether you have a project, a question,
                 or just want to say hello — my inbox is open.
               </p>
 
