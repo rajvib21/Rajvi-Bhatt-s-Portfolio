@@ -1,84 +1,68 @@
+import { useState, useEffect } from 'react'
+
+// x and y are the offsets from the main button: top, left, bottom
 const SOCIALS = [
-  { icon: 'GH', label: 'GitHub',   href: 'https://github.com/rajvib21' },
-  { icon: 'in', label: 'LinkedIn', href: 'https://linkedin.com/in/rajvibhatt21' },
-  { icon: '@',  label: 'Email',    href: 'mailto:rajvibhatt21@gmail.com' },
+  { icon: 'GH', label: 'GitHub',   href: 'https://github.com/rajvib21',           x: -20, y: -68 },
+  { icon: 'in', label: 'LinkedIn', href: 'https://linkedin.com/in/rajvibhatt21',  x: -72, y: 0 },
+  { icon: '@',  label: 'Email',    href: 'mailto:rajvibhatt21@gmail.com',         x: -20, y: 68 },
 ]
 
 export default function SocialLinks() {
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    const onKey = e => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
   return (
-    <>
-      <div style={S.wrap}>
-        {SOCIALS.map(s => (
-          <a
-            key={s.label}
-            href={s.href}
-            target={s.icon !== '@' ? '_blank' : undefined}
-            rel="noreferrer"
-            aria-label={s.label}
-            style={S.btn}
-            className="social-float-btn"
-          >
-            <span style={S.icon}>{s.icon}</span>
-            <span style={S.label} className="social-label">{s.label}</span>
-          </a>
-        ))}
-      </div>
+    <div className="sf">
+      {SOCIALS.map(s => (
+        <a
+          key={s.label}
+          href={s.href}
+          target={s.icon !== '@' ? '_blank' : undefined}
+          rel="noreferrer"
+          aria-label={s.label}
+          title={s.label}
+          className="sf-btn sf-item"
+          onClick={() => setOpen(false)}
+          style={{
+            transform: open ? `translate(${s.x}px, ${s.y}px)` : 'scale(0.5)',
+            opacity: open ? 1 : 0,
+            visibility: open ? 'visible' : 'hidden',
+          }}
+        >
+          {s.icon}
+        </a>
+      ))}
+      <button
+        type="button"
+        className="sf-btn sf-main"
+        onClick={() => setOpen(o => !o)}
+        aria-expanded={open}
+        aria-label={open ? 'Close contact links' : 'Open contact links'}
+      >
+        {open ? '✕' : '✉'}
+      </button>
 
       <style>{`
-        .social-float-btn {
-          display: flex;
-          align-items: center;
-          gap: 0;
-          overflow: hidden;
-          background: var(--bg-secondary);
-          border: 1.5px solid var(--border2);
-          color: var(--text-secondary);
-          text-decoration: none;
-          font-family: 'Space Mono', monospace;
-          font-size: 0.62rem;
-          font-weight: 700;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          transition: width 0.3s ease, border-color 0.2s ease, color 0.2s ease;
-          width: 36px; height: 36px;
+        .sf { position: fixed; right: 1rem; bottom: 6rem; width: 48px; height: 48px; z-index: 50; }
+        .sf-btn {
+          position: absolute; display: flex; align-items: center; justify-content: center;
+          border-radius: 50%; border: 1.5px solid var(--accent);
+          font: 700 .75rem 'Space Mono', monospace; text-decoration: none; cursor: pointer;
         }
-        .social-float-btn:hover {
-          width: 108px;
-          border-color: var(--accent);
-          color: var(--accent);
+        .sf-main { inset: 0; background: var(--accent); color: var(--bg-primary); font-size: 1.1rem; }
+        .sf-item {
+          top: 2px; left: 2px; width: 44px; height: 44px;
+          background: var(--bg-secondary); color: var(--accent);
+          transition: transform .3s ease, opacity .2s ease, visibility .3s;
         }
-        .social-label {
-          white-space: nowrap;
-          overflow: hidden;
-          opacity: 0;
-          transition: opacity 0.25s ease 0.1s;
-        }
-        .social-float-btn:hover .social-label { opacity: 1; }
-        @media (max-width: 768px) {
-          #social-float { display: none !important; }
-        }
+        .sf-item:hover { background: var(--accent); color: var(--bg-primary); }
       `}</style>
-    </>
+    </div>
   )
 }
 
-const S = {
-  wrap: {
-    position: 'fixed',
-    left: '1.25rem',
-    bottom: '2rem',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '0.45rem',
-    zIndex: 50,
-  },
-  btn: {},
-  icon: {
-    minWidth: 34, height: 34,
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-    fontSize: '0.72rem', flexShrink: 0,
-  },
-  label: {
-    paddingRight: '0.6rem',
-  },
-}
