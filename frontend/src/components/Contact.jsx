@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 const CONTACT_LINKS = [
   { icon: '@', label: 'rajvibhatt21@gmail.com', href: 'mailto:rajvibhatt21@gmail.com' },
-  { icon: 'in', label: 'linkedin.com/in/rajvibhatt21', href: 'https://linkedin.com/in/rajvibhatt21' },
+  { icon: 'in', label: 'linkedin.com/in/rajvibhatt21', href: 'https://www.linkedin.com/in/rajvi-bhatt-268bb0228' },
   { icon: 'gh', label: 'github.com/rajvib21', href: 'https://github.com/rajvib21' },
 ]
 
