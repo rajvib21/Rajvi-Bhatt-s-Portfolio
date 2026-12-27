@@ -10,22 +10,36 @@ const HEART_PROJECT = {
 
 const TIMELINE = [
   {
-    period: ['JAN 2026', 'PRESENT'],
+    period: ['SEP 2026', 'PRESENT'],
     current: true,
+    role: 'Junior Software Engineer',
+    company: 'Levrez Technologies',
+    location: 'Ahmedabad, India',
+    type: 'Full-time',
+    certLink: null,
+    bullets: [
+      'Engineered a FastAPI and Playwright LinkedIn automation server covering 7 workflow categories, and improved the scraping model’s F1-score from 30% to 97%',
+      'Developed a remote browser access and control system using CDP, plus an MCP server exposing application capabilities to AI agents',
+      'Built a multimodal Agentic RAG chatbot supporting 8+ formats, with OCR, voice input and hybrid retrieval',
+    ],
+    tags: ['FastAPI','Playwright','CDP','MCP','Agentic RAG','OCR'],
+    project: null,
+  },
+  {
+    period: ['JAN 2026', 'JUL 2026'],
+    current: false,
     role: 'Python Developer Intern',
     company: 'NetAI',
-    location: 'Gandhinagar, India',
+    location: 'Ahmedabad, India',
     type: 'Internship',
     certLink: null,
     bullets: [
-      'Built RESTful backend services using FastAPI within a Linux-based microservices architecture',
-      'Developed an MCP-based chatbot with multi-tool agentic architecture for automated network queries',
-      'Created a RAG chatbot for the product landing page — context-aware responses over product documentation',
-      'Built a MIB Browser with advanced search supporting 100,000+ OIDs (List, Table, Tree views) and role-based admin panel',
-      'Developed service-based landing pages with React.js',
-      'Implemented Celery and gRPC for asynchronous task processing and inter-service communication',
+      'Translated requirements into specifications for MCP-based multi-agent automation, reducing manual resolution time by 30%',
+      'Contributed to RAG-based semantic search supporting 200+ daily queries',
+      'Analyzed and validated 100,000+ records, improving lookup efficiency by 35%',
+      'Built internal analytics dashboards with ClickHouse, Redis and Power BI',
     ],
-    tags: ['FastAPI','Python','React.js','RAG','LangChain','MCP Agents','PostgreSQL','gRPC','Celery','Linux'],
+    tags: ['MCP','RAG','ClickHouse','Redis','Power BI'],
     project: null,
   },
   {
@@ -81,16 +95,16 @@ function Card({ item, index }) {
   }, [index])
 
   return (
-    <div style={S.row}>
+    <div style={S.row} className="exp-row">
       {/* Timeline column */}
-      <div style={S.timelineCol}>
-        <div style={S.dates}>
+      <div style={S.timelineCol} className="exp-timeline-col">
+        <div style={S.dates} className="exp-dates">
           <span style={S.date}>{item.period[0]}</span>
           {item.period[1] && <span style={{ ...S.date, color: 'var(--accent)' }}>{item.period[1]}</span>}
         </div>
         {item.current && <span style={S.liveDot} />}
         {/* Vertical line (not for last item) */}
-        <div style={S.line} />
+        <div style={S.line} className="exp-line" />
       </div>
 
       {/* Card */}
@@ -180,11 +194,10 @@ export default function Experience() {
 
       <style>{`
         @media (max-width: 640px) {
-          .exp-row { grid-template-columns: 80px 1fr !important; gap: 1rem !important; }
-        }
-        @media (max-width: 480px) {
-          .exp-row { grid-template-columns: 1fr !important; }
-          .exp-timeline-col { display: none !important; }
+          .exp-row { grid-template-columns: 1fr !important; gap: 0.5rem !important; }
+          .exp-timeline-col, .exp-dates { flex-direction: row !important; align-items: center !important; gap: 0.6rem !important; }
+          .exp-timeline-col span { margin-top: 0 !important; }
+          .exp-line { display: none; }
         }
       `}</style>
     </section>
