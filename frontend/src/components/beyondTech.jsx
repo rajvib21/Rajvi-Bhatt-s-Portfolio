@@ -121,7 +121,7 @@ const S = {
     },
     grid: {
         display: 'grid',
-        gridTemplateColumns: '1fr 1fr',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
         gap: '3rem',
         alignItems: 'start',
     },
@@ -140,7 +140,7 @@ const S = {
     artRight: { display: 'flex', flexDirection: 'column', gap: '0.12rem' },
     artValue: { fontFamily: "'Space Mono',monospace", fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-primary)' },
     artSub: { fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.55 },
-    lifeGrid: { display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '0.75rem', marginBottom: '1.25rem' },
+    lifeGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))', gap: '0.75rem', marginBottom: '1.25rem' },
     lifeCard: {
         background: 'var(--bg-secondary)', border: '1.5px solid var(--border2)',
         padding: '1.1rem 0.9rem', textAlign: 'center',
