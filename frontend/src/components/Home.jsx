@@ -1,258 +1,90 @@
 import { useEffect, useRef } from 'react'
-import HeroImg from '../assest/p.jpeg'   // ← put hero_photo.png in src/assets/
+import HeroImg from '../assest/p.jpeg'
 
-const MARQUEE = [
-  'React', 'Python', 'FastAPI', 'LangChain', 'LangGraph', 'RAG',
-  'MCP Agents', 'A2A', 'Multi-Agent', 'PostgreSQL', 'Docker', 'GCP',
-  'Machine Learning', 'Bharatnatyam',
+const mono = "'Space Mono',monospace"
+const MARQUEE = ['Python', 'FastAPI', 'Playwright', 'CDP', 'LangChain', 'LangGraph', 'Agentic RAG', 'MCP', 'PostgreSQL', 'Qdrant', 'Docker', 'AWS', 'Bharatnatyam']
+const ROLES = ['Software Engineer', 'AI Explorer', 'Creative Builder', 'Classical Artist']
+const BADGES = ['AI', 'ML', 'Python', 'FastAPI', 'Playwright', 'RAG', 'LangChain', 'MCP', 'Bharatnatyam']
+const STICKERS = [
+  ['CREATE', { top: '8%', right: '-16%' }], ['BUILD', { top: '30%', right: '-20%' }],
+  ['AI', { bottom: '34%', right: '-11%' }], ['LEARN', { bottom: '10%', right: '-17%' }],
+  ['DANCE', { top: '60%', left: '-11%' }],
 ]
 
-const STICKERS = ['CREATE', 'BUILD', 'AI', 'LEARN', 'DANCE']
-
 export default function Home() {
-  const nameRef = useRef(null)
-
+  const ref = useRef(null)
   useEffect(() => {
-    const el = nameRef.current
-    if (!el) return
-    el.style.opacity = '0'
+    const el = ref.current
+    el.style.opacity = '0'u
     el.style.transform = 'translateY(24px)'
     requestAnimationFrame(() => {
-      el.style.transition = 'opacity 0.7s ease, transform 0.7s ease'
+      el.style.transition = 'opacity .7s ease, transform .7s ease'
       el.style.opacity = '1'
-      el.style.transform = 'translateY(0)'
+      el.style.transform = 'none'
     })
   }, [])
 
   return (
     <>
-      {/* ── HERO ── */}
-      <section id="home" style={S.section}>
+      <section id="home" className="hm">
         <div className="container">
-          <div style={S.grid} ref={nameRef} className="hero-grid">
-
-            {/* LEFT */}
-            <div style={S.left}>
-              <div style={S.badge}>
-                <span style={S.dot} />
-                Available from August 2026
-              </div>
-
-              <h1 style={S.name}>
-                RAJVI<br />
-                <span style={{ color: 'var(--accent)' }}>B.</span>
-              </h1>
-
-              <div style={S.roles} className="hero-roles">
-                {['Computer Engineer', 'AI Explorer', 'Creative Builder', 'Classical Artist']
-                  .map(r => <span key={r} style={S.roleChip}>{r}</span>)}
-              </div>
-
-              <p style={S.tagline}>
-                Building AI products, solving real-world problems,<br />
-                and collecting stories along the way.
-              </p>
-
-              <div style={S.cta} className="hero-cta">
+          <div className="hm-grid" ref={ref}>
+            <div>
+              <div className="hm-status"><span className="hm-dot" />Junior Software Engineer @ Levrez</div>
+              <h1 className="hm-name">RAJVI<br /><span style={{ color: 'var(--accent)' }}>B.</span></h1>
+              <div className="hm-row">{ROLES.map(r => <span key={r} className="hm-chip">{r}</span>)}</div>
+              <p className="hm-tag">Building AI products, solving real-world problems, and collecting stories along the way.</p>
+              <div className="hm-row hm-cta">
                 <a href="#about" className="btn btn-primary">About Me</a>
                 <a href="#projects" className="btn btn-outline">View Projects</a>
               </div>
-
-              <div style={S.badges} className="hero-badges">
-                {['AI', 'ML', 'React', 'Python', 'FastAPI', 'RAG', 'LangChain', 'MCP', 'Bharatnatyam']
-                  .map(b => <span key={b} className="badge">{b}</span>)}
-              </div>
+              <div className="hm-row">{BADGES.map(b => <span key={b} className="badge">{b}</span>)}</div>
             </div>
-
-            {/* RIGHT */}
-            <div style={S.right} className="hero-right">
+            <div className="hm-right">
               <div style={{ position: 'relative' }}>
-                {/* accent corners */}
-                <div style={S.cornerTL} />
-                <div style={S.cornerBR} />
-
-                {/* photo frame */}
-                <div style={S.frame} className="hero-float">
-                  <img
-                    src={HeroImg}
-                    alt="Rajvi B."
-                    style={S.photo}
-                  />
-                </div>
-
-                {/* stickers */}
-                {STICKERS.map((st, i) => (
-                  <div key={st} style={{ ...S.stickerBase, ...STICKER_POS[i] }}
-                    className={`hero-sticker s${i}`}>{st}</div>
+                <div className="hm-frame"><img src={HeroImg} alt="Rajvi B." /></div>
+                {STICKERS.map(([t, pos], i) => (
+                  <div key={t} className="hm-sticker" style={{ ...pos, animationDelay: `${i * 0.3}s` }}>{t}</div>
                 ))}
               </div>
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* ── MARQUEE ── */}
-      <div style={S.marqueeWrap}>
-        <div style={S.marqueeTrack} className="mq-track">
-          {[...MARQUEE, ...MARQUEE].map((item, i) => (
-            <span key={i} style={S.marqueeItem}>
-              {item}&nbsp;<span style={{ opacity: 0.35 }}>✦</span>&nbsp;
-            </span>
-          ))}
+      <div className="hm-mq">
+        <div className="hm-track">
+          {[...MARQUEE, ...MARQUEE].map((item, i) => <span key={i}>{item} ✦</span>)}
         </div>
       </div>
 
       <style>{`
-        @keyframes float    { 0%,100%{transform:rotate(2deg) translateY(0)} 50%{transform:rotate(2deg) translateY(-11px)} }
-        @keyframes marquee  { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
-        @keyframes pulse    { 0%,100%{opacity:1} 50%{opacity:.35} }
-        @keyframes stFloat  { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
-        .hero-float  { animation: float 6s ease-in-out infinite; }
-        .mq-track    { animation: marquee 24s linear infinite; }
-        .hero-sticker{ animation: stFloat 4s ease-in-out infinite; }
-        .s0{animation-delay:0s} .s1{animation-delay:.5s} .s2{animation-delay:.9s}
-        .s3{animation-delay:1.3s} .s4{animation-delay:.7s}
-
+        .hm{min-height:100vh;display:flex;align-items:center;padding:90px 0 2rem;background:var(--bg-primary);overflow:hidden}
+        .hm-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;width:100%}
+        .hm-status{display:inline-flex;align-items:center;gap:.5rem;background:var(--bg-tertiary);border:1.5px solid var(--accent);padding:.28rem .8rem;font:.72rem ${mono};color:var(--accent);margin-bottom:1.4rem}
+        .hm-dot{width:7px;height:7px;flex-shrink:0;border-radius:50%;background:#4ade80;animation:pulse 2s infinite}
+        .hm-name{font-size:clamp(3rem,8vw,5.5rem);line-height:.93;letter-spacing:-.04em;color:var(--text-primary);margin-bottom:.8rem}
+        .hm-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.4rem}
+        .hm-cta{gap:1rem;margin-bottom:2rem}
+        .hm-chip{font:.72rem ${mono};color:var(--text-secondary);border:1px solid var(--border2);padding:.18rem .55rem}
+        .hm-tag{font-size:clamp(.95rem,2.2vw,1.1rem);color:var(--text-secondary);line-height:1.75;margin-bottom:1.75rem;max-width:460px}
+        .hm-right{display:flex;justify-content:center}
+        .hm-frame{width:min(320px,75vw);aspect-ratio:4/5;border:3px solid var(--accent);box-shadow:8px 8px 0 var(--accent);overflow:hidden;animation:float 6s ease-in-out infinite}
+        .hm-frame img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+        .hm-sticker{position:absolute;font:700 .6rem ${mono};background:var(--accent);color:var(--bg-primary);padding:.18rem .45rem;animation:stFloat 4s ease-in-out infinite}
+        .hm-mq{background:var(--accent);border-block:2px solid var(--text-primary);overflow:hidden;padding:.65rem 0}
+        .hm-track{display:flex;width:max-content;white-space:nowrap;animation:marquee 24s linear infinite}
+        .hm-track span{padding:0 1.5rem;font:700 .72rem ${mono};color:var(--bg-primary);text-transform:uppercase}
+        @keyframes float{0%,100%{transform:rotate(2deg)}50%{transform:rotate(2deg) translateY(-11px)}}
+        @keyframes marquee{to{transform:translateX(-50%)}}
+        @keyframes pulse{50%{opacity:.35}}
+        @keyframes stFloat{50%{transform:translateY(-6px)}}
         @media(max-width:768px){
-          .hero-sticker { display: none; }
-          .hero-grid    { grid-template-columns: 1fr !important; text-align: center; }
-          .hero-right   { display: none !important; }
-          .hero-cta     { justify-content: center !important; }
-          .hero-roles   { justify-content: center !important; }
-          .hero-badges  { justify-content: center !important; }
+          .hm-grid{grid-template-columns:1fr;gap:2.5rem;text-align:center}
+          .hm-row{justify-content:center}
+          .hm-sticker{display:none}
         }
       `}</style>
     </>
   )
-}
-
-const STICKER_POS = [
-  { top: '8%', right: '-16%' },
-  { top: '30%', right: '-20%' },
-  { bottom: '34%', right: '-11%' },
-  { bottom: '10%', right: '-17%' },
-  { top: '60%', left: '-11%' },
-]
-
-const S = {
-  section: {
-    minHeight: '100vh',
-    display: 'flex',
-    alignItems: 'center',
-    paddingTop: 70,
-    paddingBottom: '2rem',
-    background: 'var(--bg-primary)',
-    overflow: 'hidden',
-  },
-  grid: {
-    display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
-    gap: '4rem',
-    alignItems: 'center',
-    width: '100%',
-  },
-  left: {},
-  badge: {
-    display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
-    background: 'var(--bg-tertiary)',
-    border: '1.5px solid var(--accent)',
-    padding: '0.28rem 0.8rem',
-    fontSize: '0.72rem',
-    fontFamily: "'Space Mono',monospace",
-    color: 'var(--accent)',
-    letterSpacing: '0.04em',
-    marginBottom: '1.4rem',
-  },
-  dot: {
-    width: 7, height: 7,
-    background: '#4ade80', borderRadius: '50%',
-    animation: 'pulse 2s infinite',
-  },
-  name: {
-    fontSize: 'clamp(3rem,8vw,5.5rem)',
-    fontWeight: 700,
-    lineHeight: 0.93,
-    letterSpacing: '-0.04em',
-    color: 'var(--text-primary)',
-    marginBottom: '0.8rem',
-  },
-  roles: {
-    display: 'flex', flexWrap: 'wrap', gap: '0.4rem',
-    marginBottom: '1.4rem',
-  },
-  roleChip: {
-    fontFamily: "'Space Mono',monospace",
-    fontSize: '0.72rem',
-    color: 'var(--text-secondary)',
-    border: '1px solid var(--border2)',
-    padding: '0.18rem 0.55rem',
-  },
-  tagline: {
-    fontSize: 'clamp(0.95rem,2.2vw,1.1rem)',
-    color: 'var(--text-secondary)',
-    lineHeight: 1.75,
-    marginBottom: '1.75rem',
-    maxWidth: 460,
-  },
-  cta: { display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '2rem' },
-  badges: { display: 'flex', flexWrap: 'wrap', gap: '0.35rem' },
-  right: {
-    display: 'flex', justifyContent: 'center', alignItems: 'center',
-  },
-  frame: {
-    width: 320, height: 400,
-    border: '3px solid var(--accent)',
-    boxShadow: '8px 8px 0 var(--accent)',
-    background: 'var(--bg-tertiary)',
-    overflow: 'hidden',
-    position: 'relative',
-  },
-  // ── real photo fills the frame ──────────────────────────────────────────────
-  photo: {
-    width: '100%',
-    height: '100%',
-    objectFit: 'cover',
-    objectPosition: 'center top',   // keeps face visible
-    display: 'block',
-  },
-  cornerTL: {
-    position: 'absolute', top: -12, left: -12,
-    width: 55, height: 55,
-    border: '2px solid var(--accent)',
-    opacity: 0.25, zIndex: -1,
-  },
-  cornerBR: {
-    position: 'absolute', bottom: -12, right: -12,
-    width: 38, height: 38,
-    background: 'var(--accent)',
-    opacity: 0.15, zIndex: -1,
-  },
-  stickerBase: {
-    position: 'absolute',
-    fontFamily: "'Space Mono',monospace",
-    fontSize: '0.6rem', fontWeight: 700,
-    background: 'var(--accent)', color: 'var(--bg-primary)',
-    padding: '0.18rem 0.45rem',
-    letterSpacing: '0.1em',
-  },
-  marqueeWrap: {
-    background: 'var(--accent)',
-    borderTop: '2px solid var(--text-primary)',
-    borderBottom: '2px solid var(--text-primary)',
-    overflow: 'hidden',
-    padding: '0.65rem 0',
-  },
-  marqueeTrack: {
-    display: 'flex',
-    whiteSpace: 'nowrap',
-  },
-  marqueeItem: {
-    fontFamily: "'Space Mono',monospace",
-    fontSize: '0.72rem', fontWeight: 700,
-    color: 'var(--bg-primary)',
-    padding: '0 1.5rem',
-    textTransform: 'uppercase',
-    letterSpacing: '0.1em',
-  },
 }
